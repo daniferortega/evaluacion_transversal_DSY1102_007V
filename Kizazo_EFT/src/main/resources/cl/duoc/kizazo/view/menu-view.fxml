@@ -6,30 +6,23 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="cl.duoc.kizazo.controller.MenuController"
-      alignment="CENTER" spacing="18" style="-fx-background-color: #f7f4ef;">
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" spacing="18" style="-fx-background-color: #f7f4ef;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.kizazo.controller.MenuController">
     <padding>
-        <Insets top="30" right="30" bottom="30" left="30"/>
+        <Insets bottom="30" left="30" right="30" top="30" />
     </padding>
 
-    <Label text="Taller de Arte Kizazo" style="-fx-font-size: 32px; -fx-font-weight: bold;"/>
-    <Label text="Clases de Animación, Pintura y Dibujo — gestión de clases, alumnos y reservas"
-           style="-fx-font-size: 14px; -fx-text-fill: #555555;"/>
-    <Label text="Profesores: Daniela Ortega y Federico Furrencio"
-           style="-fx-font-size: 13px; -fx-text-fill: #777777;"/>
+    <Label style="-fx-font-size: 32px; -fx-font-weight: bold;" text="Taller de Arte Kizazo" textOverrun="CLIP" />
+    <Label style="-fx-font-size: 14px; -fx-text-fill: #555555;" text="Clases de Animación, Pintura y Dibujo " />
+   <Label style="-fx-font-size: 14px; -fx-text-fill: #555555;" text="Sistema de Gestión de clases y alumnos" />
 
     <HBox alignment="CENTER" spacing="20">
         <padding>
-            <Insets top="20"/>
+            <Insets top="20" />
         </padding>
-        <Button text="Clases" onAction="#irAClases" prefWidth="240" prefHeight="90"
-                style="-fx-font-size: 20px;"/>
-        <Button text="Alumnos" onAction="#irAAlumnos" prefWidth="240" prefHeight="90"
-                style="-fx-font-size: 20px;"/>
-        <Button text="Reservas" onAction="#irAReservas" prefWidth="240" prefHeight="90"
-                style="-fx-font-size: 20px;"/>
+        <Button fx:id="btnRegistrarAlumno" onAction="#irAAlumnos" prefHeight="90" prefWidth="240" style="-fx-font-size: 20px;" text="Registrar Alumno" />
+        <Button fx:id="btnInscribirClase" onAction="#irAClases" prefHeight="90" prefWidth="240" style="-fx-font-size: 20px;" text="Inscribir en clase" textAlignment="CENTER" wrapText="true" />
     </HBox>
 
-    <Label fx:id="lblMensaje" wrapText="true" maxWidth="Infinity"/>
+    <Label fx:id="lblMensaje" maxWidth="Infinity" wrapText="true" />
+    <Label style="-fx-font-size: 13px; -fx-text-fill: #777777;" text="Profesores: Daniela Ortega y Federico Furrencio" />
 </VBox>

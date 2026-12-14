@@ -11,95 +11,121 @@
 <?import javafx.scene.control.Spinner?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="cl.duoc.kizazo.controller.ClasesController" spacing="10">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="516.0" prefWidth="1240.0" spacing="10" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.kizazo.controller.ClasesController">
     <padding>
-        <Insets top="12" right="12" bottom="12" left="12"/>
+        <Insets bottom="12" left="12" right="12" top="12" />
     </padding>
 
-    <HBox spacing="12" alignment="CENTER_LEFT">
-        <Button text="← Volver al menú" onAction="#volverAlMenu"/>
-        <Label text="Gestión de clases" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Button onAction="#volverAlMenu" text="← Volver al menú" />
+        <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Gestión de clases" />
     </HBox>
 
     <HBox spacing="12" VBox.vgrow="ALWAYS">
         <!-- Formulario (izquierda) -->
-        <ScrollPane fitToWidth="true" prefWidth="380" minWidth="380">
+        <ScrollPane fitToWidth="true" minWidth="380" prefWidth="380">
             <VBox spacing="8">
                 <padding>
-                    <Insets top="6" right="10" bottom="6" left="6"/>
+                    <Insets bottom="6" left="6" right="10" top="6" />
                 </padding>
 
-                <Label text="Datos generales" style="-fx-font-weight: bold;"/>
+                <Label style="-fx-font-weight: bold;" text="Datos generales" />
                 <GridPane hgap="8" vgap="6">
                     <columnConstraints>
-                        <ColumnConstraints minWidth="120"/>
-                        <ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="120" />
+                        <ColumnConstraints hgrow="ALWAYS" />
                     </columnConstraints>
-                    <Label text="Tipo:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                    <ComboBox fx:id="cbTipo" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-                    <Label text="ID clase:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                    <TextField fx:id="txtIdClase" promptText="Ej: ANIM01" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-                    <Label text="Nombre:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                    <TextField fx:id="txtNombre" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
-                    <Label text="Profesor:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-                    <ComboBox fx:id="cbProfesor" promptText="Daniela Ortega / Federico Furrencio" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
-                    <Label text="Cantidad de clases:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-                    <Spinner fx:id="spCantidad" editable="true" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
-                    <Label text="Duración:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
-                    <Label fx:id="lblDuracion" text="2 horas" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
-                    <Label text="Fecha:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
-                    <DatePicker fx:id="dpFecha" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
-                    <Label text="Bloque horario:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
-                    <ComboBox fx:id="cbBloque" maxWidth="Infinity" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
-                    <CheckBox fx:id="chkExperiencia" text="Tiene experiencia previa" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+                    <Label text="Tipo:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <ComboBox fx:id="cbTipo" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+               <ComboBox fx:id="cmbNombreAlumno" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                    <Label text="Nombre Alumno:" GridPane.rowIndex="3" />
+                    <Label text="Profesor:" GridPane.rowIndex="2" />
+                    <ComboBox fx:id="cbProfesor" maxWidth="Infinity" promptText="Daniela Ortega / Federico Furrencio" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                    <Label text="Cantidad de clases:" GridPane.rowIndex="5" />
+                    <Spinner fx:id="spCantidad" editable="true" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                    <Label text="Duración:" GridPane.rowIndex="6" />
+                    <Label fx:id="lblDuracion" text="2 horas" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                    <Label text="Fecha:" GridPane.rowIndex="7" />
+                    <DatePicker fx:id="dpFecha" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                    <Label text="Bloque horario:" GridPane.rowIndex="8" />
+                    <ComboBox fx:id="cbBloque" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                    <CheckBox fx:id="chkExperiencia" text="Tiene experiencia previa" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
                 </GridPane>
 
-                <Separator/>
-                <Label text="Datos de animación" style="-fx-font-weight: bold;"/>
+                <Separator />
+                <Label style="-fx-font-weight: bold;" text="Datos de animación" />
                 <GridPane fx:id="gridAnimacion" hgap="8" vgap="6">
-                    <CheckBox fx:id="chkLicencia" text="Licencia propia" GridPane.rowIndex="0"/>
-                    <CheckBox fx:id="chkPersonalizada" text="Personalizada (precio cerrado $50.000)" GridPane.rowIndex="1"/>
-                    <CheckBox fx:id="chkEquipoAnimacion" text="Tiene equipo" GridPane.rowIndex="2"/>
+                    <CheckBox fx:id="chkLicencia" text="Licencia propia" GridPane.rowIndex="0" />
+                    <CheckBox fx:id="chkPersonalizada" text="Personalizada (precio cerrado $50.000)" GridPane.rowIndex="1" />
+                    <CheckBox fx:id="chkEquipoAnimacion" text="Tiene equipo" GridPane.rowIndex="2" />
+               <columnConstraints>
+                  <ColumnConstraints />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
                 </GridPane>
 
-                <Separator/>
-                <Label text="Datos de pintura" style="-fx-font-weight: bold;"/>
+                <Separator />
+                <Label style="-fx-font-weight: bold;" text="Datos de pintura" />
                 <GridPane fx:id="gridPintura" hgap="8" vgap="6">
                     <columnConstraints>
-                        <ColumnConstraints minWidth="120"/>
-                        <ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="120" />
+                        <ColumnConstraints hgrow="ALWAYS" />
                     </columnConstraints>
-                    <Label text="Tipo de pintura:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                    <ComboBox fx:id="cbTipoPintura" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-                    <Label text="Soporte:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                    <ComboBox fx:id="cbSoporte" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-                    <CheckBox fx:id="chkMaterial" text="Trae material" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label text="Tipo de pintura:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <ComboBox fx:id="cbTipoPintura" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                    <Label text="Soporte:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <ComboBox fx:id="cbSoporte" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                    <CheckBox fx:id="chkMaterial" text="Trae material" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
                 </GridPane>
 
-                <Separator/>
-                <Label text="Datos de dibujo" style="-fx-font-weight: bold;"/>
+                <Separator />
+                <Label style="-fx-font-weight: bold;" text="Datos de dibujo" />
                 <GridPane fx:id="gridDibujo" hgap="8" vgap="6">
                     <columnConstraints>
-                        <ColumnConstraints minWidth="120"/>
-                        <ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="120" />
+                        <ColumnConstraints hgrow="ALWAYS" />
                     </columnConstraints>
-                    <Label text="Modalidad:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                    <ComboBox fx:id="cbModalidad" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-                    <CheckBox fx:id="chkEquipoDibujo" text="Tiene equipo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Modalidad:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <ComboBox fx:id="cbModalidad" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                    <CheckBox fx:id="chkEquipoDibujo" text="Tiene equipo" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
                 </GridPane>
 
-                <Separator/>
-                <Label fx:id="lblCostoPreview" style="-fx-font-weight: bold;"/>
+                <Separator />
+                <Label fx:id="lblCostoPreview" style="-fx-font-weight: bold;" />
                 <HBox spacing="8">
-                    <Button fx:id="btnRegistrar" text="Registrar" onAction="#registrar" defaultButton="true"/>
-                    <Button fx:id="btnCancelar" text="Cancelar edición" onAction="#cancelarEdicion" disable="true"/>
+                    <Button fx:id="btnRegistrar" defaultButton="true" onAction="#registrar" text="Registrar" />
+                    <Button fx:id="btnCancelar" disable="true" onAction="#cancelarEdicion" text="Cancelar edición" />
                 </HBox>
             </VBox>
         </ScrollPane>
@@ -108,24 +134,24 @@
         <VBox spacing="8" HBox.hgrow="ALWAYS">
             <TableView fx:id="tablaClases" VBox.vgrow="ALWAYS">
                 <columns>
-                    <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
-                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="75"/>
-                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="110"/>
-                    <TableColumn fx:id="colProfesor" text="Profesor" prefWidth="110"/>
-                    <TableColumn fx:id="colFecha" text="Fecha" prefWidth="80"/>
-                    <TableColumn fx:id="colHorario" text="Horario" prefWidth="90"/>
-                    <TableColumn fx:id="colSesiones" text="Sesiones" prefWidth="60"/>
-                    <TableColumn fx:id="colCostoSesion" text="Costo sesión" prefWidth="80"/>
-                    <TableColumn fx:id="colCostoTotal" text="Costo total" prefWidth="80"/>
-                    <TableColumn fx:id="colCupos" text="Cupos" prefWidth="55"/>
+                    <TableColumn fx:id="colId" prefWidth="60" text="ID" />
+                    <TableColumn fx:id="colTipo" prefWidth="75" text="Tipo" />
+                    <TableColumn fx:id="colNombre" prefWidth="110" text="Nombre" />
+                    <TableColumn fx:id="colProfesor" prefWidth="110" text="Profesor" />
+                    <TableColumn fx:id="colFecha" prefWidth="80" text="Fecha" />
+                    <TableColumn fx:id="colHorario" prefWidth="90" text="Horario" />
+                    <TableColumn fx:id="colSesiones" prefWidth="60" text="Sesiones" />
+                    <TableColumn fx:id="colCostoSesion" prefWidth="80" text="Costo sesión" />
+                    <TableColumn fx:id="colCostoTotal" prefWidth="80" text="Costo total" />
+                    <TableColumn fx:id="colCupos" prefWidth="55" text="Cupos" />
                 </columns>
             </TableView>
             <HBox spacing="8">
-                <Button text="Editar" onAction="#editar"/>
-                <Button text="Eliminar" onAction="#eliminar"/>
+                <Button onAction="#editar" text="Editar" />
+                <Button onAction="#eliminar" text="Eliminar" />
             </HBox>
         </VBox>
     </HBox>
 
-    <Label fx:id="lblMensaje" wrapText="true" maxWidth="Infinity"/>
+    <Label fx:id="lblMensaje" maxWidth="Infinity" wrapText="true" />
 </VBox>

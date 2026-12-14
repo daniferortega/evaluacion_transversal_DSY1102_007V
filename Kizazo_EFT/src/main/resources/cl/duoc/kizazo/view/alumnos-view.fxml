@@ -9,38 +9,43 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="cl.duoc.kizazo.controller.AlumnosController" spacing="10">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="1060.0" spacing="10" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.kizazo.controller.AlumnosController">
     <padding>
-        <Insets top="12" right="12" bottom="12" left="12"/>
+        <Insets bottom="12" left="12" right="12" top="12" />
     </padding>
 
-    <HBox spacing="12" alignment="CENTER_LEFT">
-        <Button text="← Volver al menú" onAction="#volverAlMenu"/>
-        <Label text="Gestión de alumnos" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Button onAction="#volverAlMenu" text="← Volver al menú" />
+        <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Gestión de alumnos" />
     </HBox>
 
     <HBox spacing="12" VBox.vgrow="ALWAYS">
         <!-- Formulario (izquierda) -->
-        <VBox spacing="8" prefWidth="360" minWidth="360">
-            <Label text="Datos del alumno" style="-fx-font-weight: bold;"/>
+        <VBox minWidth="360" prefWidth="360" spacing="8">
+            <Label style="-fx-font-weight: bold;" text="Datos del alumno" />
             <GridPane hgap="8" vgap="6">
                 <columnConstraints>
-                    <ColumnConstraints minWidth="120"/>
-                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints minWidth="120" />
+                    <ColumnConstraints hgrow="ALWAYS" />
                 </columnConstraints>
-                <Label text="RUT:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtRut" promptText="Ej: 22222222-2" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-                <Label text="Nombre completo:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtNombre" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-                <Label text="Teléfono:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtTelefono" promptText="Ej: 912345678" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="RUT:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="txtRut" promptText="Ej: 22222222-2" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <Label text="Nombre completo:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label text="Teléfono:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="txtTelefono" promptText="Ej: 912345678" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <rowConstraints>
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+            </rowConstraints>
             </GridPane>
             <HBox spacing="8">
-                <Button fx:id="btnRegistrar" text="Registrar" onAction="#registrar" defaultButton="true"/>
-                <Button fx:id="btnCancelar" text="Cancelar edición" onAction="#cancelarEdicion" disable="true"/>
+                <Button fx:id="btnRegistrar" defaultButton="true" onAction="#registrar" text="Registrar" />
+                <Button fx:id="btnCancelar" disable="true" onAction="#cancelarEdicion" text="Cancelar edición" />
             </HBox>
         </VBox>
 
@@ -48,17 +53,18 @@
         <VBox spacing="8" HBox.hgrow="ALWAYS">
             <TableView fx:id="tablaAlumnos" VBox.vgrow="ALWAYS">
                 <columns>
-                    <TableColumn fx:id="colRut" text="RUT" prefWidth="120"/>
-                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="300"/>
-                    <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="120"/>
+                    <TableColumn fx:id="colRut" prefWidth="120" text="RUT" />
+                    <TableColumn fx:id="colNombre" prefWidth="162.0" text="Nombre" />
+                    <TableColumn fx:id="colTelefono" prefWidth="240.0" text="Teléfono" />
+               <TableColumn prefWidth="141.0" text="Clase" />
                 </columns>
             </TableView>
             <HBox spacing="8">
-                <Button text="Editar" onAction="#editar"/>
-                <Button text="Eliminar" onAction="#eliminar"/>
+                <Button onAction="#editar" text="Editar" />
+                <Button onAction="#eliminar" text="Eliminar" />
             </HBox>
         </VBox>
     </HBox>
 
-    <Label fx:id="lblMensaje" wrapText="true" maxWidth="Infinity"/>
+    <Label fx:id="lblMensaje" maxWidth="Infinity" wrapText="true" />
 </VBox>
