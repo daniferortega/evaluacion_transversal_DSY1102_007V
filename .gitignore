@@ -1,0 +1,54 @@
+# ==========================================================
+#  Archivos que NO se suben al repositorio
+# ==========================================================
+
+# --- Maven: compilados y dependencias descargadas ---
+target/
+.mvn/wrapper/maven-wrapper.jar
+dependency-reduced-pom.xml
+*.class
+*.jar
+*.war
+
+# --- Oracle: wallet y credenciales (datos sensibles) ---
+wallet/
+Wallet_*/
+Wallet_*.zip
+*.sso
+*.p12
+*.jks
+.env
+*.env
+
+# --- IntelliJ IDEA ---
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# --- Eclipse ---
+.classpath
+.project
+.settings/
+bin/
+
+# --- NetBeans ---
+nbproject/private/
+nbbuild/
+nbactions.xml
+
+# --- VS Code ---
+.vscode/
+
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Logs y temporales ---
+*.log
+hs_err_pid*.log
+*.tmp
+*.bak
+*.swp

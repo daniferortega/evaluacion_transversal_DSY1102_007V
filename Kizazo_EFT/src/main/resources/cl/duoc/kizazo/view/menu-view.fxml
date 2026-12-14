@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.kizazo.controller.MenuController"
+      alignment="CENTER" spacing="18" style="-fx-background-color: #f7f4ef;">
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <Label text="Taller de Arte Kizazo" style="-fx-font-size: 32px; -fx-font-weight: bold;"/>
+    <Label text="Clases de Animación, Pintura y Dibujo — gestión de clases, alumnos y reservas"
+           style="-fx-font-size: 14px; -fx-text-fill: #555555;"/>
+    <Label text="Profesores: Daniela Ortega y Federico Furrencio"
+           style="-fx-font-size: 13px; -fx-text-fill: #777777;"/>
+
+    <HBox alignment="CENTER" spacing="20">
+        <padding>
+            <Insets top="20"/>
+        </padding>
+        <Button text="Clases" onAction="#irAClases" prefWidth="240" prefHeight="90"
+                style="-fx-font-size: 20px;"/>
+        <Button text="Alumnos" onAction="#irAAlumnos" prefWidth="240" prefHeight="90"
+                style="-fx-font-size: 20px;"/>
+        <Button text="Reservas" onAction="#irAReservas" prefWidth="240" prefHeight="90"
+                style="-fx-font-size: 20px;"/>
+    </HBox>
+
+    <Label fx:id="lblMensaje" wrapText="true" maxWidth="Infinity"/>
+</VBox>
