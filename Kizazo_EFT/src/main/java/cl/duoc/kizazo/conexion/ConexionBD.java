@@ -5,9 +5,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-/**
- * Único lugar donde están los datos de conexión a la base de datos.
- */
+
 public class ConexionBD {
 
     // Oracle Autonomous Database con wallet. La carpeta "wallet" está en la raíz del proyecto.
@@ -20,9 +18,6 @@ public class ConexionBD {
     private ConexionBD() {
     }
 
-    /**
-     * Abre una nueva conexión. Quien la pide debe cerrarla (try-with-resources).
-     */
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USUARIO, CLAVE);
     }

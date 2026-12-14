@@ -21,7 +21,7 @@ public class MenuController {
     @FXML
     private void initialize() {
         mostrarInfo("Conectando a la base de datos...");
-        // La prueba se hace en otro hilo para que la ventana no se congele mientras conecta
+
         Thread hilo = new Thread(() -> {
             try {
                 repositorio.probarConexion();

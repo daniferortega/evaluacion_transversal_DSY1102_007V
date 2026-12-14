@@ -10,9 +10,7 @@ import java.util.List;
 import cl.duoc.kizazo.conexion.ConexionBD;
 import cl.duoc.kizazo.model.Profesor;
 
-/**
- * Implementación JDBC de ProfesorDAO (solo lectura: los profesores son fijos).
- */
+
 public class ProfesorDAOImpl implements ProfesorDAO {
 
     private static final String SQL_LISTAR = "SELECT rut, nombre_completo FROM profesor ORDER BY nombre_completo";

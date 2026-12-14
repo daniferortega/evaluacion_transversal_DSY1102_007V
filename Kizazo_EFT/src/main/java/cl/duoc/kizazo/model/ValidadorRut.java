@@ -1,9 +1,5 @@
 package cl.duoc.kizazo.model;
 
-/**
- * Utilidad para validar RUT chilenos con el algoritmo módulo 11.
- * Formato aceptado: 12345678-K (sin puntos, con guion).
- */
 public final class ValidadorRut {
 
     private static final String PATRON = "^\\d{7,8}-[\\dK]$";
@@ -11,9 +7,6 @@ public final class ValidadorRut {
     private ValidadorRut() {
     }
 
-    /**
-     * Quita puntos y espacios y pasa el texto a mayúscula.
-     */
     public static String normalizar(String rut) {
         if (rut == null) {
             return "";
@@ -21,9 +14,7 @@ public final class ValidadorRut {
         return rut.replace(".", "").replace(" ", "").trim().toUpperCase();
     }
 
-    /**
-     * Valida el formato y el dígito verificador del RUT.
-     */
+
     public static boolean esValido(String rut) {
         String limpio = normalizar(rut);
         if (!limpio.matches(PATRON)) {

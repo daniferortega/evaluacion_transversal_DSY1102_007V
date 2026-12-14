@@ -1,9 +1,7 @@
 package cl.duoc.kizazo.model;
 
-/**
- * Tipos de pintura disponibles. Cada tipo conoce el recargo que se cobra
- * cuando el alumno no trae su propio material (y el soporte no es papel).
- */
+
+
 public enum TipoPintura {
 
     ACRILICO("Acrílico", 0),
