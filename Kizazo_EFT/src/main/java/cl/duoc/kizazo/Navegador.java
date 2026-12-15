@@ -8,9 +8,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-/**
- * Se encarga del cambio de pantallas de la aplicación.
- * Guarda el Stage principal y reemplaza su escena con la vista FXML pedida.
+/*
+ * Aquí va la explicación del código de abajo
  */
 public final class Navegador {
 

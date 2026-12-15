@@ -2,8 +2,8 @@ package cl.duoc.kizazo.model;
 
 import java.time.LocalDate;
 
-/**
- * Reserva de un alumno en una clase (relación N:M entre Alumno y Clase).
+/*
+ * Aquí va la explicación del código de abajo
  */
 public class Reserva {
 

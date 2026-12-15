@@ -10,8 +10,8 @@ import java.util.List;
 import cl.duoc.kizazo.conexion.ConexionBD;
 import cl.duoc.kizazo.model.Alumno;
 
-/**
- * Implementación JDBC de AlumnoDAO.
+/*
+ * Aquí va la explicación del código de abajo
  */
 public class AlumnoDAOImpl implements AlumnoDAO {
 

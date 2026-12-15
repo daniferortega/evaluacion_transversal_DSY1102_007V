@@ -4,12 +4,14 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 
 import cl.duoc.kizazo.Navegador;
 import cl.duoc.kizazo.dao.PersistenciaException;
+import cl.duoc.kizazo.model.Alumno;
 import cl.duoc.kizazo.model.Animacion;
 import cl.duoc.kizazo.model.BloqueHorario;
 import cl.duoc.kizazo.model.Clase;
@@ -33,16 +35,15 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DateCell;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.SpinnerValueFactory;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 
-/**
- * Controlador de la pantalla de clases: registrar, editar, eliminar y listar clases.
- * Solo se comunica con TallerRepository.
+/*
+ * Aquí va la explicación del código de abajo
  */
 public class ClasesController {
 
@@ -52,8 +53,7 @@ public class ClasesController {
     private static final Profesor PROFESOR_VISTA_PREVIA = new Profesor("11111111-1", "Vista previa");
 
     @FXML private ComboBox<String> cbTipo;
-    @FXML private TextField txtIdClase;
-    @FXML private TextField txtNombre;
+    @FXML private ComboBox<Alumno> cmbNombreAlumno;
     @FXML private ComboBox<Profesor> cbProfesor;
     @FXML private Spinner<Integer> spCantidad;
     @FXML private Label lblDuracion;
@@ -100,6 +100,9 @@ public class ClasesController {
 
     private Map<String, Integer> cuposPorClase = new HashMap<>();
 
+    /** Alumnos inscritos en cada clase, por ID de clase (para mostrarlos al editar). */
+    private Map<String, List<Alumno>> alumnosPorClase = new HashMap<>();
+
     @FXML
     private void initialize() {
         cbTipo.setItems(FXCollections.observableArrayList(Animacion.TIPO, Pintura.TIPO, Dibujo.TIPO));
@@ -145,7 +148,10 @@ public class ClasesController {
         chkEquipoDibujo.selectedProperty().addListener((obs, a, n) -> actualizarCostoPreview());
 
         configurarTabla();
+        configurarComboProfesor();
+        configurarComboAlumno();
         cargarProfesores();
+        cargarAlumnos();
         cargarTabla();
         actualizarSecciones();
         actualizarCostoPreview();
@@ -165,18 +171,24 @@ public class ClasesController {
                 cuposPorClase.getOrDefault(d.getValue().getIdClase(), 0) + "/" + TallerRepository.CUPO_MAXIMO));
     }
 
-    // ------------------------------------------------------------- Acciones
-
     @FXML
     private void registrar() {
         try {
-            Clase clase = crearDesdeFormulario();
             boolean esNueva = enEdicion == null;
-            repositorio.guardarClase(clase, esNueva);
-            cargarTabla();
-            limpiarFormulario();
-            mostrarExito(esNueva ? "Clase " + clase.getIdClase() + " registrada correctamente."
-                    : "Clase " + clase.getIdClase() + " actualizada correctamente.");
+            Clase clase = crearDesdeFormulario();
+            if (esNueva) {
+                Alumno alumno = cmbNombreAlumno.getValue();
+                repositorio.inscribirEnClaseNueva(clase, alumno);
+                cargarTabla();
+                limpiarFormulario();
+                mostrarExito(alumno.getNombreCompleto() + " quedó inscrito en la clase "
+                        + clase.getIdClase() + " (" + clase.getNombre() + ").");
+            } else {
+                repositorio.guardarClase(clase, false);
+                cargarTabla();
+                limpiarFormulario();
+                mostrarExito("Clase " + clase.getIdClase() + " actualizada correctamente.");
+            }
         } catch (IllegalArgumentException | ReglaNegocioException ex) {
             mostrarError(ex.getMessage());
         } catch (PersistenciaException ex) {
@@ -193,9 +205,9 @@ public class ClasesController {
         }
         enEdicion = seleccionada;
         cbTipo.setValue(seleccionada.getTipo());
-        txtIdClase.setText(seleccionada.getIdClase());
-        txtIdClase.setDisable(true);
-        txtNombre.setText(seleccionada.getNombre());
+        List<Alumno> inscritos = alumnosPorClase.get(seleccionada.getIdClase());
+        cmbNombreAlumno.setValue(inscritos == null || inscritos.isEmpty() ? null : inscritos.get(0));
+        cmbNombreAlumno.setDisable(true);
         cbProfesor.setValue(seleccionada.getProfesor());
         spCantidad.getValueFactory().setValue(seleccionada.getCantidadClases());
         spCantidad.getEditor().setText(String.valueOf(seleccionada.getCantidadClases()));
@@ -239,7 +251,7 @@ public class ClasesController {
             mostrarInfo("Selecciona una clase de la tabla para eliminarla.");
             return;
         }
-        if (!confirmar("¿Eliminar la clase " + seleccionada + "?")) {
+        if (!confirmar("¿Eliminar la clase " + seleccionada + "? También se eliminarán sus inscripciones.")) {
             return;
         }
         try {
@@ -261,13 +273,34 @@ public class ClasesController {
         Navegador.ir("menu-view.fxml", "Menú principal");
     }
 
-    // ------------------------------------------------------------- Formulario
-
-    /** Construye la clase con los datos del formulario. Lanza IllegalArgumentException si algo no es válido. */
-    private Clase crearDesdeFormulario() {
+    /**
+     * Construye la clase con los datos del formulario. Al registrar, el ID y el nombre se generan
+     * automáticamente; al editar se mantienen los de la clase original.
+     * Lanza IllegalArgumentException si algo no es válido.
+     */
+    private Clase crearDesdeFormulario() throws PersistenciaException, ReglaNegocioException {
+        String tipo = cbTipo.getValue();
+        if (tipo == null) {
+            throw new IllegalArgumentException("Debes seleccionar el tipo de clase.");
+        }
+        if (enEdicion == null && cmbNombreAlumno.getValue() == null) {
+            throw new IllegalArgumentException("Debes seleccionar el alumno que se inscribe en la clase.");
+        }
+        Profesor profesor = cbProfesor.getValue();
+        if (profesor == null) {
+            throw new IllegalArgumentException("Debes seleccionar el profesor.");
+        }
         int cantidad = leerEntero(spCantidad.getEditor().getText(), "La cantidad de clases");
-        return construirClase(txtIdClase.getText(), txtNombre.getText(), cantidad, cbProfesor.getValue(),
-                dpFecha.getValue(), cbBloque.getValue());
+        String id;
+        String nombre;
+        if (enEdicion == null) {
+            id = repositorio.generarIdClase(tipo);
+            nombre = tipo + " con " + profesor.getNombreCompleto();
+        } else {
+            id = enEdicion.getIdClase();
+            nombre = enEdicion.getNombre();
+        }
+        return construirClase(id, nombre, cantidad, profesor, dpFecha.getValue(), cbBloque.getValue());
     }
 
     /** Crea la subclase que corresponde al tipo elegido, con los datos propios de ese tipo. */
@@ -343,9 +376,8 @@ public class ClasesController {
     private void limpiarFormulario() {
         enEdicion = null;
         cbTipo.setValue(null);
-        txtIdClase.clear();
-        txtIdClase.setDisable(false);
-        txtNombre.clear();
+        cmbNombreAlumno.setValue(null);
+        cmbNombreAlumno.setDisable(false);
         cbProfesor.setValue(null);
         spCantidad.getValueFactory().setValue(1);
         spCantidad.getEditor().setText("1");
@@ -360,6 +392,49 @@ public class ClasesController {
         actualizarCostoPreview();
     }
 
+    /**
+     * Las opciones muestran solo el nombre del profesor (Daniela Ortega / Federico Furrencio)
+     * y, sin selección, se ve el texto "Seleccionar profesor" (también después de limpiar).
+     */
+    private void configurarComboProfesor() {
+        cbProfesor.setCellFactory(lista -> new ListCell<>() {
+            @Override
+            protected void updateItem(Profesor item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item.getNombreCompleto());
+            }
+        });
+        cbProfesor.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(Profesor item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? cbProfesor.getPromptText() : item.getNombreCompleto());
+            }
+        });
+    }
+
+    /**
+     * Las opciones muestran el nombre y RUT del alumno y, sin selección, se ve el texto
+     * "Seleccionar alumno" (también después de limpiar).
+     */
+    private void configurarComboAlumno() {
+        cmbNombreAlumno.setCellFactory(lista -> new ListCell<>() {
+            @Override
+            protected void updateItem(Alumno item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item.getNombreCompleto() + " (" + item.getRut() + ")");
+            }
+        });
+        cmbNombreAlumno.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(Alumno item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? cmbNombreAlumno.getPromptText()
+                        : item.getNombreCompleto() + " (" + item.getRut() + ")");
+            }
+        });
+    }
+
     private void cargarProfesores() {
         try {
             cbProfesor.setItems(FXCollections.observableArrayList(repositorio.listarProfesores()));
@@ -369,18 +444,27 @@ public class ClasesController {
         }
     }
 
-    private void cargarTabla() {
+    private void cargarAlumnos() {
         try {
-            cuposPorClase = repositorio.contarCuposPorClase();
-            tablaClases.setItems(FXCollections.observableArrayList(repositorio.listarClases()));
+            cmbNombreAlumno.setItems(FXCollections.observableArrayList(repositorio.listarAlumnos()));
         } catch (PersistenciaException ex) {
-            cuposPorClase = new HashMap<>();
-            tablaClases.getItems().clear();
+            cmbNombreAlumno.getItems().clear();
             mostrarError(detalleError(ex));
         }
     }
 
-    // ------------------------------------------------------------- Utilidades
+    private void cargarTabla() {
+        try {
+            cuposPorClase = repositorio.contarCuposPorClase();
+            alumnosPorClase = repositorio.alumnosPorClase();
+            tablaClases.setItems(FXCollections.observableArrayList(repositorio.listarClases()));
+        } catch (PersistenciaException ex) {
+            cuposPorClase = new HashMap<>();
+            alumnosPorClase = new HashMap<>();
+            tablaClases.getItems().clear();
+            mostrarError(detalleError(ex));
+        }
+    }
 
     private int leerEntero(String texto, String campo) {
         if (texto == null || texto.trim().isEmpty()) {

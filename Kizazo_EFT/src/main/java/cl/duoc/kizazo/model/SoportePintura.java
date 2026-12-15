@@ -1,7 +1,7 @@
 package cl.duoc.kizazo.model;
 
-/**
- * Soporte sobre el que se pinta. En papel el material es gratis.
+/*
+ * Aquí va la explicación del código de abajo
  */
 public enum SoportePintura {
 
@@ -18,9 +18,6 @@ public enum SoportePintura {
         return etiqueta;
     }
 
-    /**
-     * Obtiene el soporte a partir del código guardado en la BD (name()).
-     */
     public static SoportePintura desdeCodigo(String codigo) {
         if (codigo == null || codigo.isBlank()) {
             throw new IllegalArgumentException("El soporte es obligatorio.");

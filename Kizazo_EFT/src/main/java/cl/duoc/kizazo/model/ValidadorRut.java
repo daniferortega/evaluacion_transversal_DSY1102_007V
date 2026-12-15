@@ -1,5 +1,8 @@
 package cl.duoc.kizazo.model;
 
+/*
+ * Aquí va la explicación del código de abajo
+ */
 public final class ValidadorRut {
 
     private static final String PATRON = "^\\d{7,8}-[\\dK]$";
@@ -13,7 +16,6 @@ public final class ValidadorRut {
         }
         return rut.replace(".", "").replace(" ", "").trim().toUpperCase();
     }
-
 
     public static boolean esValido(String rut) {
         String limpio = normalizar(rut);

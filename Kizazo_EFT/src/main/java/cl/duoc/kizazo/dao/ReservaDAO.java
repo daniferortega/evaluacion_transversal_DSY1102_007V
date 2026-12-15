@@ -5,8 +5,8 @@ import java.util.List;
 
 import cl.duoc.kizazo.model.Reserva;
 
-/**
- * Contrato de acceso a datos para las reservas.
+/*
+ * Aquí va la explicación del código de abajo
  */
 public interface ReservaDAO {
 

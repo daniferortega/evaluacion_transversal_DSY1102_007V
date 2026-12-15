@@ -1,6 +1,7 @@
 package cl.duoc.kizazo.repository;
 
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -16,13 +17,16 @@ import cl.duoc.kizazo.dao.ProfesorDAOImpl;
 import cl.duoc.kizazo.dao.ReservaDAO;
 import cl.duoc.kizazo.dao.ReservaDAOImpl;
 import cl.duoc.kizazo.model.Alumno;
+import cl.duoc.kizazo.model.Animacion;
 import cl.duoc.kizazo.model.Clase;
+import cl.duoc.kizazo.model.Dibujo;
+import cl.duoc.kizazo.model.EstadoReserva;
+import cl.duoc.kizazo.model.Pintura;
 import cl.duoc.kizazo.model.Profesor;
 import cl.duoc.kizazo.model.Reserva;
 
-/**
- * Único punto de acceso a los datos para los controladores.
- * Centraliza las operaciones CRUD y valida las reglas de negocio del taller.
+/*
+ * Aquí va la explicación del código de abajo
  */
 public class TallerRepository {
 
@@ -56,8 +60,6 @@ public class TallerRepository {
     public void probarConexion() throws PersistenciaException {
         profesorDAO.obtenerTodos();
     }
-
-    // ------------------------------------------------------------------ Clases
 
     public List<Clase> listarClases() throws PersistenciaException {
         return claseDAO.obtenerTodos();
@@ -93,15 +95,97 @@ public class TallerRepository {
         }
     }
 
+    /**
+     * Registra una clase nueva e inscribe en ella al alumno elegido (pantalla "Inscribir en clase").
+     * Antes de guardar nada valida que el alumno pueda tomar la clase, para no dejar
+     * una clase creada sin su inscripción.
+     */
+    public void inscribirEnClaseNueva(Clase clase, Alumno alumno)
+            throws PersistenciaException, ReglaNegocioException {
+        if (alumno == null) {
+            throw new ReglaNegocioException("Debes seleccionar el alumno que se inscribe en la clase.");
+        }
+        if (alumnoDAO.buscarPorRut(alumno.getRut()) == null) {
+            throw new ReglaNegocioException("El alumno seleccionado no existe.");
+        }
+        // R2: una sola clase por día para cada alumno
+        if (reservaDAO.alumnoTieneClaseEnFecha(alumno.getRut(), clase.getFecha(), 0)) {
+            throw new ReglaNegocioException("El alumno ya tiene una clase el "
+                    + clase.getFecha().format(FORMATO_FECHA) + ".");
+        }
+        guardarClase(clase, true);
+        guardarReserva(new Reserva(alumno, clase, EstadoReserva.RESERVADA_SIN_PAGAR), true);
+    }
+
+    /**
+     * Genera el siguiente ID libre para el tipo de clase: 4 letras del tipo + 2 números
+     * (ej: ANIM01, PINT02, DIBU03).
+     */
+    public String generarIdClase(String tipo) throws PersistenciaException, ReglaNegocioException {
+        String prefijo = prefijoId(tipo);
+        int mayor = 0;
+        for (Clase c : claseDAO.obtenerTodos()) {
+            String id = c.getIdClase();
+            if (id.startsWith(prefijo)) {
+                try {
+                    mayor = Math.max(mayor, Integer.parseInt(id.substring(prefijo.length())));
+                } catch (NumberFormatException ex) {
+                    // ID con otro formato: se ignora
+                }
+            }
+        }
+        if (mayor >= 99) {
+            throw new ReglaNegocioException("Se alcanzó el máximo de clases de " + tipo + " (99).");
+        }
+        return String.format("%s%02d", prefijo, mayor + 1);
+    }
+
+    private String prefijoId(String tipo) {
+        if (Animacion.TIPO.equals(tipo)) {
+            return "ANIM";
+        }
+        if (Pintura.TIPO.equals(tipo)) {
+            return "PINT";
+        }
+        if (Dibujo.TIPO.equals(tipo)) {
+            return "DIBU";
+        }
+        throw new IllegalArgumentException("Debes seleccionar el tipo de clase.");
+    }
+
+    /**
+     * Elimina la clase junto con sus inscripciones (reservas), ya que las
+     * inscripciones se crean desde la misma pantalla de clases.
+     */
     public void eliminarClase(String idClase) throws PersistenciaException, ReglaNegocioException {
-        long reservas = reservaDAO.obtenerTodos().stream()
-                .filter(r -> r.getClase().getIdClase().equals(idClase))
-                .count();
-        if (reservas > 0) {
-            throw new ReglaNegocioException("No se puede eliminar la clase " + idClase
-                    + ": tiene " + reservas + " reserva(s) asociada(s).");
+        for (Reserva r : reservaDAO.obtenerTodos()) {
+            if (r.getClase().getIdClase().equals(idClase)) {
+                reservaDAO.eliminar(r.getId());
+            }
         }
         claseDAO.eliminar(idClase);
+    }
+
+    /** Alumnos inscritos en cada clase (reservas que ocupan cupo), por ID de clase. */
+    public Map<String, List<Alumno>> alumnosPorClase() throws PersistenciaException {
+        Map<String, List<Alumno>> mapa = new HashMap<>();
+        for (Reserva r : reservaDAO.obtenerTodos()) {
+            if (r.getEstado().ocupaCupo()) {
+                mapa.computeIfAbsent(r.getClase().getIdClase(), k -> new ArrayList<>()).add(r.getAlumno());
+            }
+        }
+        return mapa;
+    }
+
+    /** Clases en que está inscrito cada alumno (reservas que ocupan cupo), por RUT. */
+    public Map<String, List<Clase>> clasesPorAlumno() throws PersistenciaException {
+        Map<String, List<Clase>> mapa = new HashMap<>();
+        for (Reserva r : reservaDAO.obtenerTodos()) {
+            if (r.getEstado().ocupaCupo()) {
+                mapa.computeIfAbsent(r.getAlumno().getRut(), k -> new ArrayList<>()).add(r.getClase());
+            }
+        }
+        return mapa;
     }
 
     /** Cupos ocupados de una clase (reservas que no están canceladas). */
@@ -119,8 +203,6 @@ public class TallerRepository {
         }
         return cupos;
     }
-
-    // -------------------------------------------------------------- Profesores
 
     /**
      * Lista los dos profesores fijos del taller (Daniela Ortega y Federico Furrencio)
@@ -140,8 +222,6 @@ public class TallerRepository {
         }
         return profesores;
     }
-
-    // ----------------------------------------------------------------- Alumnos
 
     public List<Alumno> listarAlumnos() throws PersistenciaException {
         return alumnoDAO.obtenerTodos();
@@ -163,13 +243,11 @@ public class TallerRepository {
                 .filter(r -> r.getAlumno().getRut().equals(rut))
                 .count();
         if (reservas > 0) {
-            throw new ReglaNegocioException("No se puede eliminar al alumno: tiene "
-                    + reservas + " reserva(s) asociada(s).");
+            throw new ReglaNegocioException("No se puede eliminar al alumno: está inscrito en "
+                    + reservas + " clase(s). Elimina primero esas clases.");
         }
         alumnoDAO.eliminar(rut);
     }
-
-    // ---------------------------------------------------------------- Reservas
 
     public List<Reserva> listarReservas() throws PersistenciaException {
         return reservaDAO.obtenerTodos();

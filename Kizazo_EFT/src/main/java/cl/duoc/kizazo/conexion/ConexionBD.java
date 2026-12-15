@@ -5,7 +5,9 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-
+/*
+ * Aquí va la explicación del código de abajo
+ */
 public class ConexionBD {
 
     // Oracle Autonomous Database con wallet. La carpeta "wallet" está en la raíz del proyecto.

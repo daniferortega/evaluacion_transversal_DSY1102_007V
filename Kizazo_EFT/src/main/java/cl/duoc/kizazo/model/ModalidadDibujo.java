@@ -1,7 +1,7 @@
 package cl.duoc.kizazo.model;
 
-/**
- * Modalidad de una clase de dibujo.
+/*
+ * Aquí va la explicación del código de abajo
  */
 public enum ModalidadDibujo {
 
@@ -18,9 +18,6 @@ public enum ModalidadDibujo {
         return etiqueta;
     }
 
-    /**
-     * Obtiene la modalidad a partir del código guardado en la BD (name()).
-     */
     public static ModalidadDibujo desdeCodigo(String codigo) {
         if (codigo == null || codigo.isBlank()) {
             throw new IllegalArgumentException("La modalidad es obligatoria.");

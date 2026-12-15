@@ -1,7 +1,8 @@
 package cl.duoc.kizazo.model;
 
-
-
+/*
+ * Aquí va la explicación del código de abajo
+ */
 public enum TipoPintura {
 
     ACRILICO("Acrílico", 0),
@@ -24,9 +25,6 @@ public enum TipoPintura {
         return recargoSinMaterial;
     }
 
-    /**
-     * Obtiene el tipo a partir del código guardado en la BD (name()).
-     */
     public static TipoPintura desdeCodigo(String codigo) {
         if (codigo == null || codigo.isBlank()) {
             throw new IllegalArgumentException("El tipo de pintura es obligatorio.");

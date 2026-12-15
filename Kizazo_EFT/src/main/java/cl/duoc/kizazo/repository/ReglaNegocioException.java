@@ -1,8 +1,7 @@
 package cl.duoc.kizazo.repository;
 
-/**
- * Se lanza cuando una operación no cumple una regla de negocio del taller
- * (cupos, horarios, registros asociados, etc.).
+/*
+ * Aquí va la explicación del código de abajo
  */
 public class ReglaNegocioException extends Exception {
 

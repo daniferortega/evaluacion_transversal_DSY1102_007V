@@ -3,8 +3,8 @@ package cl.duoc.kizazo;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
-/**
- * Aplicación JavaFX del Taller de Arte Kizazo. Carga la vista inicial (menú principal).
+/*
+ * Aquí va la explicación del código de abajo
  */
 public class App extends Application {
 

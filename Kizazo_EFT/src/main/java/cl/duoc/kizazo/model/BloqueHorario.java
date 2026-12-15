@@ -1,7 +1,7 @@
 package cl.duoc.kizazo.model;
 
-/**
- * Bloques horarios del taller. Cada bloque dura 2 horas (igual que la duración de una clase).
+/*
+ * Aquí va la explicación del código de abajo
  */
 public enum BloqueHorario {
 
@@ -21,9 +21,6 @@ public enum BloqueHorario {
         return etiqueta;
     }
 
-    /**
-     * Obtiene el bloque a partir del código guardado en la BD (name()).
-     */
     public static BloqueHorario desdeCodigo(String codigo) {
         if (codigo == null || codigo.isBlank()) {
             throw new IllegalArgumentException("El bloque horario es obligatorio.");

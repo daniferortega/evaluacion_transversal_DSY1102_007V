@@ -5,16 +5,20 @@ import cl.duoc.kizazo.dao.PersistenciaException;
 import cl.duoc.kizazo.repository.TallerRepository;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
-/**
- * Controlador del menú principal. Permite navegar a las demás pantallas
- * y muestra si la conexión con la base de datos está disponible.
+/*
+ * Aquí va la explicación del código de abajo
  */
 public class MenuController {
 
     @FXML
     private Label lblMensaje;
+    @FXML
+    private Button btnRegistrarAlumno;
+    @FXML
+    private Button btnInscribirClase;
 
     private final TallerRepository repositorio = TallerRepository.getInstance();
 
@@ -37,17 +41,12 @@ public class MenuController {
 
     @FXML
     private void irAClases() {
-        Navegador.ir("clases-view.fxml", "Clases");
+        Navegador.ir("clases-view.fxml", "Inscribir en clase");
     }
 
     @FXML
     private void irAAlumnos() {
-        Navegador.ir("alumnos-view.fxml", "Alumnos");
-    }
-
-    @FXML
-    private void irAReservas() {
-        Navegador.ir("reservas-view.fxml", "Reservas");
+        Navegador.ir("alumnos-view.fxml", "Registrar alumno");
     }
 
     private String detalleError(PersistenciaException ex) {

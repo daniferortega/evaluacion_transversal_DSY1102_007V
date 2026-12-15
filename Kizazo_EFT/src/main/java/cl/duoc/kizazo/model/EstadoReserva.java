@@ -1,7 +1,7 @@
 package cl.duoc.kizazo.model;
 
-/**
- * Estados posibles de una reserva, en el orden en que se muestran.
+/*
+ * Aquí va la explicación del código de abajo
  */
 public enum EstadoReserva {
 
@@ -28,9 +28,6 @@ public enum EstadoReserva {
         return this != CANCELADA_REPROGRAMADA;
     }
 
-    /**
-     * Obtiene el estado a partir del código guardado en la BD (name()).
-     */
     public static EstadoReserva desdeCodigo(String codigo) {
         if (codigo == null || codigo.isBlank()) {
             throw new IllegalArgumentException("El estado de la reserva es obligatorio.");

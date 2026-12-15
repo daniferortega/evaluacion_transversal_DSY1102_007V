@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="1060.0" spacing="10" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.kizazo.controller.AlumnosController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="1060.0" spacing="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.kizazo.controller.AlumnosController">
     <padding>
         <Insets bottom="12" left="12" right="12" top="12" />
     </padding>
@@ -56,7 +56,7 @@
                     <TableColumn fx:id="colRut" prefWidth="120" text="RUT" />
                     <TableColumn fx:id="colNombre" prefWidth="162.0" text="Nombre" />
                     <TableColumn fx:id="colTelefono" prefWidth="240.0" text="Teléfono" />
-               <TableColumn prefWidth="141.0" text="Clase" />
+               <TableColumn fx:id="colClase" prefWidth="141.0" text="Clase" />
                 </columns>
             </TableView>
             <HBox spacing="8">

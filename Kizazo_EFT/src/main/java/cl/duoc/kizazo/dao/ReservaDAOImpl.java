@@ -15,8 +15,8 @@ import cl.duoc.kizazo.model.Clase;
 import cl.duoc.kizazo.model.EstadoReserva;
 import cl.duoc.kizazo.model.Reserva;
 
-/**
- * Implementación JDBC de ReservaDAO.
+/*
+ * Aquí va la explicación del código de abajo
  */
 public class ReservaDAOImpl implements ReservaDAO {
 

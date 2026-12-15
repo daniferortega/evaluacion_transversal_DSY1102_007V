@@ -2,9 +2,8 @@ package cl.duoc.kizazo.model;
 
 import java.time.LocalDate;
 
-/**
- * Clase de pintura. Se cobra un recargo de material según el tipo de pintura,
- * salvo que el alumno traiga su material o que el soporte sea papel.
+/*
+ * Aquí va la explicación del código de abajo
  */
 public class Pintura extends Clase {
 

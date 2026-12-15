@@ -15,8 +15,8 @@ import cl.duoc.kizazo.model.Clase;
 import cl.duoc.kizazo.model.Dibujo;
 import cl.duoc.kizazo.model.Pintura;
 
-/**
- * Implementación JDBC de ClaseDAO. Toda la jerarquía se guarda en la tabla "clase".
+/*
+ * Aquí va la explicación del código de abajo
  */
 public class ClaseDAOImpl implements ClaseDAO {
 

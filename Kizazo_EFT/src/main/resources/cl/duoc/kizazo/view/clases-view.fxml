@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="516.0" prefWidth="1240.0" spacing="10" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.kizazo.controller.ClasesController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="516.0" prefWidth="1240.0" spacing="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.kizazo.controller.ClasesController">
     <padding>
         <Insets bottom="12" left="12" right="12" top="12" />
     </padding>
@@ -43,10 +43,10 @@
                     </columnConstraints>
                     <Label text="Tipo:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
                     <ComboBox fx:id="cbTipo" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-               <ComboBox fx:id="cmbNombreAlumno" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+               <ComboBox fx:id="cmbNombreAlumno" prefWidth="150.0" promptText="Seleccionar alumno" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                     <Label text="Nombre Alumno:" GridPane.rowIndex="3" />
                     <Label text="Profesor:" GridPane.rowIndex="2" />
-                    <ComboBox fx:id="cbProfesor" maxWidth="Infinity" promptText="Daniela Ortega / Federico Furrencio" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                    <ComboBox fx:id="cbProfesor" maxWidth="Infinity" promptText="Seleccionar profesor" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                     <Label text="Cantidad de clases:" GridPane.rowIndex="5" />
                     <Spinner fx:id="spCantidad" editable="true" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="5" />
                     <Label text="Duración:" GridPane.rowIndex="6" />

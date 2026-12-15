@@ -4,8 +4,8 @@ import java.util.List;
 
 import cl.duoc.kizazo.model.Clase;
 
-/**
- * Contrato de acceso a datos para las clases del taller.
+/*
+ * Aquí va la explicación del código de abajo
  */
 public interface ClaseDAO {
 

@@ -4,8 +4,8 @@ import java.util.List;
 
 import cl.duoc.kizazo.model.Alumno;
 
-/**
- * Contrato de acceso a datos para los alumnos.
+/*
+ * Aquí va la explicación del código de abajo
  */
 public interface AlumnoDAO {
 

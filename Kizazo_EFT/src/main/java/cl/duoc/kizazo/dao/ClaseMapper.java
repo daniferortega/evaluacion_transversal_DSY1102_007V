@@ -14,10 +14,8 @@ import cl.duoc.kizazo.model.Profesor;
 import cl.duoc.kizazo.model.SoportePintura;
 import cl.duoc.kizazo.model.TipoPintura;
 
-/**
- * Construye objetos Clase a partir de una fila de ResultSet.
- * La columna id_tipo decide qué subclase se crea.
- * Lo usan ClaseDAOImpl y ReservaDAOImpl.
+/*
+ * Aquí va la explicación del código de abajo
  */
 final class ClaseMapper {
 

@@ -2,8 +2,8 @@ package cl.duoc.kizazo.model;
 
 import java.util.Objects;
 
-/**
- * Alumno del taller. Se inscribe en clases mediante reservas.
+/*
+ * Aquí va la explicación del código de abajo
  */
 public class Alumno {
 

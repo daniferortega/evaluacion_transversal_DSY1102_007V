@@ -5,9 +5,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-/**
- * Profesor del taller. Cada clase tiene exactamente un profesor;
- * un profesor puede impartir varias clases.
+/*
+ * Aquí va la explicación del código de abajo
  */
 public class Profesor {
 

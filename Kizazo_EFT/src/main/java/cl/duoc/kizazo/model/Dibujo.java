@@ -2,9 +2,8 @@ package cl.duoc.kizazo.model;
 
 import java.time.LocalDate;
 
-/**
- * Clase de dibujo. El equipo solo tiene sentido en la modalidad digital:
- * si es tradicional, tieneEquipo se fuerza a false.
+/*
+ * Aquí va la explicación del código de abajo
  */
 public class Dibujo extends Clase implements RequiereEquipo {
 

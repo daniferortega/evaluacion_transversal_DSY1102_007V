@@ -1,10 +1,15 @@
 package cl.duoc.kizazo.controller;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import cl.duoc.kizazo.Navegador;
 import cl.duoc.kizazo.dao.PersistenciaException;
 import cl.duoc.kizazo.model.Alumno;
+import cl.duoc.kizazo.model.Clase;
 import cl.duoc.kizazo.repository.ReglaNegocioException;
 import cl.duoc.kizazo.repository.TallerRepository;
 import javafx.beans.property.SimpleStringProperty;
@@ -18,8 +23,8 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
-/**
- * Controlador de la pantalla de alumnos (CRUD). Solo se comunica con TallerRepository.
+/*
+ * Aquí va la explicación del código de abajo
  */
 public class AlumnosController {
 
@@ -33,6 +38,7 @@ public class AlumnosController {
     @FXML private TableColumn<Alumno, String> colRut;
     @FXML private TableColumn<Alumno, String> colNombre;
     @FXML private TableColumn<Alumno, String> colTelefono;
+    @FXML private TableColumn<Alumno, String> colClase;
 
     @FXML private Label lblMensaje;
 
@@ -41,11 +47,15 @@ public class AlumnosController {
     /** null = registrando; distinto de null = editando ese alumno. */
     private Alumno enEdicion;
 
+    /** Clases en que está inscrito cada alumno, por RUT (para la columna "Clase"). */
+    private Map<String, List<Clase>> clasesPorAlumno = new HashMap<>();
+
     @FXML
     private void initialize() {
         colRut.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getRut()));
         colNombre.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getNombreCompleto()));
         colTelefono.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getTelefono()));
+        colClase.setCellValueFactory(d -> new SimpleStringProperty(textoClases(d.getValue())));
         cargarTabla();
     }
 
@@ -132,10 +142,21 @@ public class AlumnosController {
         tablaAlumnos.getSelectionModel().clearSelection();
     }
 
+    /** Clases del alumno separadas por coma, o "Sin clase" si no está inscrito en ninguna. */
+    private String textoClases(Alumno alumno) {
+        List<Clase> clases = clasesPorAlumno.get(alumno.getRut());
+        if (clases == null || clases.isEmpty()) {
+            return "Sin clase";
+        }
+        return clases.stream().map(Clase::toString).collect(Collectors.joining(", "));
+    }
+
     private void cargarTabla() {
         try {
+            clasesPorAlumno = repositorio.clasesPorAlumno();
             tablaAlumnos.setItems(FXCollections.observableArrayList(repositorio.listarAlumnos()));
         } catch (PersistenciaException ex) {
+            clasesPorAlumno = new HashMap<>();
             tablaAlumnos.getItems().clear();
             mostrarError(detalleError(ex));
         }

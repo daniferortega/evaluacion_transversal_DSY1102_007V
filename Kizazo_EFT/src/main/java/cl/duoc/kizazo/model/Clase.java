@@ -4,9 +4,8 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.Objects;
 
-/**
- * Clase del taller (elemento principal). Es abstracta: cada tipo de clase
- * (Animación, Pintura, Dibujo) define su propio costo por sesión.
+/*
+ * Aquí va la explicación del código de abajo
  */
 public abstract class Clase {
 

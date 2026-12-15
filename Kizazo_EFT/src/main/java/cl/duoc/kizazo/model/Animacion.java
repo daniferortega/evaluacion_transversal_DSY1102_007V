@@ -2,9 +2,8 @@ package cl.duoc.kizazo.model;
 
 import java.time.LocalDate;
 
-/**
- * Clase de animación. Si es personalizada tiene precio cerrado; si no, se cobran
- * recargos cuando el alumno no tiene licencia propia del software o no trae equipo.
+/*
+ * Aquí va la explicación del código de abajo
  */
 public class Animacion extends Clase implements RequiereEquipo {
 

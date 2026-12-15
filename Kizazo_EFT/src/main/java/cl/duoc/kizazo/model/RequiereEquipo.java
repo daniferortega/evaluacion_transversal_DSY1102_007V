@@ -1,8 +1,7 @@
 package cl.duoc.kizazo.model;
 
-/**
- * Comportamiento común de las clases en las que el alumno puede traer su propio equipo
- * (computador, tableta, etc.). La implementan Animacion y Dibujo.
+/*
+ * Aquí va la explicación del código de abajo
  */
 public interface RequiereEquipo {
 
