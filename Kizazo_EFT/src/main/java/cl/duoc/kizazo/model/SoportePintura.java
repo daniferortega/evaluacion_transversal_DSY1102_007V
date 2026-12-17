@@ -1,7 +1,8 @@
 package cl.duoc.kizazo.model;
 
 /*
- * Aquí va la explicación del código de abajo
+ * Clase que diferencia si el soporte de pintura es papel o lienzo, validando que el campo no esté vacío
+ * sin importar mayus/minuscula
  */
 public enum SoportePintura {
 

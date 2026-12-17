@@ -1,7 +1,8 @@
 package cl.duoc.kizazo.model;
 
 /*
- * Aquí va la explicación del código de abajo
+ * tipo de clase que va a determinar los bloques horarios disponibles para las clases del taller,
+ * valida que no esté vacío
  */
 public enum BloqueHorario {
 

@@ -1,7 +1,7 @@
 package cl.duoc.kizazo.repository;
 
 /*
- * Aquí va la explicación del código de abajo
+ * Esta clase corresponde al error que se lanza cuando una regla no es cumplida en el Repository
  */
 public class ReglaNegocioException extends Exception {
 

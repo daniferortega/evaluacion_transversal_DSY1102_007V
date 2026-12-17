@@ -5,7 +5,10 @@ import java.time.LocalDate;
 import java.util.Objects;
 
 /*
- * Aquí va la explicación del código de abajo
+ * clase abstracta, es la plantilla base de una clase del taller Kizazo, contiene datos comunes para todas las clases
+ * como id, nombre, cantidad de clases, profesor, si tiene experiencia. la fecha y el bloque horario de esta.
+ * se declaran funciones getTipo() para ir diferenciando en el tipo de clases, calcularCosto, validar fechas y cantidades
+ * de clases ingresadas, etc
  */
 public abstract class Clase {
 

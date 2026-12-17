@@ -6,7 +6,9 @@ import java.util.List;
 import java.util.Objects;
 
 /*
- * Aquí va la explicación del código de abajo
+ * Construye profesor con sus datos respectivos, validando cada uno de ellos, que los campos no estén vacíos
+ * se agregan clases que imparte el profesor
+ * utiliza clase ValidadorRut para validar este dato
  */
 public class Profesor {
 

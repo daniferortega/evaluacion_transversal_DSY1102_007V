@@ -1,7 +1,8 @@
 package cl.duoc.kizazo.model;
 
 /*
- * Aquí va la explicación del código de abajo
+ * Clase que determina recargos de acuerdo a tres tipos de pintura y si habrá recargo en la clase por el material.
+ * También se valida que el tipo de pintura no esté vacío
  */
 public enum TipoPintura {
 

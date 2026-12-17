@@ -1,7 +1,9 @@
 package cl.duoc.kizazo.model;
 
 /*
- * Aquí va la explicación del código de abajo
+ * Esta clase hace la diferencia de modalidades para el taller de Dibujo en dos tipos, tradicional y digital, la cual
+ * es implementada en la clase Dibujo. También verifica que el campo no esté en blanco o lanza un error de modalidad
+ * desconocida.
  */
 public enum ModalidadDibujo {
 

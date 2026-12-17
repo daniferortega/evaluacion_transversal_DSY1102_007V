@@ -3,7 +3,9 @@ package cl.duoc.kizazo.model;
 import java.time.LocalDate;
 
 /*
- * Aquí va la explicación del código de abajo
+ * clase hija de Clase, implementa RequiereEquipo para diferenciar costos si el alumno tiene o no tiene equipo,
+ * estableciendo un recargo de 2000 en digital. Tambien diferencia el tipo de modalidad de dibujo (tradicional y digital) con
+ * la clase ModalidadDIbujo.
  */
 public class Dibujo extends Clase implements RequiereEquipo {
 

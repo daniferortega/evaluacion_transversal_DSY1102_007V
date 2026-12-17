@@ -3,7 +3,7 @@ package cl.duoc.kizazo.model;
 import java.time.LocalDate;
 
 /*
- * Aquí va la explicación del código de abajo
+ * Construye la reserva incorporando Alumno, Clase, EstadoReserva, calcula costo total de todas las sesiones
  */
 public class Reserva {
 

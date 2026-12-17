@@ -1,7 +1,7 @@
 package cl.duoc.kizazo.model;
 
 /*
- * Aquí va la explicación del código de abajo
+ * Clase que normaliza en un formato y revisa validez del rut ingresado
  */
 public final class ValidadorRut {
 

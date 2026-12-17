@@ -3,7 +3,8 @@ package cl.duoc.kizazo.model;
 import java.util.Objects;
 
 /*
- * Aquí va la explicación del código de abajo
+ * Construye Alumnos con sus datos respectivos, validando que no estén vacíos, tengan un largo que no sobrepase 80
+ * caracteres (nombre completo) o sigan el formato (en caso de teléfono)
  */
 public class Alumno {
 

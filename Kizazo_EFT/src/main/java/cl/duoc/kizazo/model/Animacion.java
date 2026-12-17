@@ -3,7 +3,9 @@ package cl.duoc.kizazo.model;
 import java.time.LocalDate;
 
 /*
- * Aquí va la explicación del código de abajo
+ * clase hija de Clase para el taller de Animación, implementa RequiereEquipo para realizar un recargo por prestación de
+ * equipo de 5000
+ * Añade las cláusulas tieneLicenciaPropia, esPersonalizada y tieneEquipo para determminar precios finales de cada clase
  */
 public class Animacion extends Clase implements RequiereEquipo {
 

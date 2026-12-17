@@ -3,7 +3,9 @@ package cl.duoc.kizazo.model;
 import java.time.LocalDate;
 
 /*
- * Aquí va la explicación del código de abajo
+ * clase hija de CLase, importa la clase TipoPintura para sumar valores de acuerdo al material (acrílico, óleo y acuarela)
+ * también se utiliza la clase SoportePintura para diferenciar el soporte en dos tipos: papel y lienzo.
+ * Define el costo final utilizando el costo base, el tipo de pintura y si tiene material.
  */
 public class Pintura extends Clase {
 

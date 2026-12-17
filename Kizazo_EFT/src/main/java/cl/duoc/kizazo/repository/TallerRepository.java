@@ -26,7 +26,9 @@ import cl.duoc.kizazo.model.Profesor;
 import cl.duoc.kizazo.model.Reserva;
 
 /*
- * Aquí va la explicación del código de abajo
+ * La clase TallerRepository corresponde a un Singleton (patrón de diseño) y su función es coordinar a los
+ * distintos DAOs sin duplicar estados, entonces verifica que cada función en el dao cumpla los requisitos,
+ * que no hayan por ejemplo reservas duplicadas, entre otras funciones presentes en la capa DAO.
  */
 public class TallerRepository {
 

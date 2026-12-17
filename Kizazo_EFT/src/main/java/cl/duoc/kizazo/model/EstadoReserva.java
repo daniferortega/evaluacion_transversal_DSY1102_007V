@@ -1,7 +1,7 @@
 package cl.duoc.kizazo.model;
 
 /*
- * Aquí va la explicación del código de abajo
+ * tipo de clase con las listas de estados de reserva que son pagada, sin pagar, impartida y cancelada/reprogramada
  */
 public enum EstadoReserva {
 
