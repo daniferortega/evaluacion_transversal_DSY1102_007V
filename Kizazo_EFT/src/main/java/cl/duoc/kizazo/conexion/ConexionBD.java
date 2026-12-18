@@ -6,7 +6,8 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 /*
- * Aquí va la explicación del código de abajo
+ * Clase para gestionar la coneccion a DB
+ * En este proyecto se uso conexion remota a Oracle CLoud con archivo wallet
  */
 public class ConexionBD {
 

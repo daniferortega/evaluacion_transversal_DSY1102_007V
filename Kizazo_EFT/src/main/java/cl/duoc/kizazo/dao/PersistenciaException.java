@@ -1,7 +1,8 @@
 package cl.duoc.kizazo.dao;
 
 /*
- * Aquí va la explicación del código de abajo
+ * Clase que extiende de Exeption -> para dar mensajes de errores personalizados
+ *
  */
 public class PersistenciaException extends Exception {
 

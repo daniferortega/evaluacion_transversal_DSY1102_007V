@@ -43,7 +43,12 @@ import javafx.scene.control.TableView;
 import javafx.scene.layout.GridPane;
 
 /*
- * Aquí va la explicación del código de abajo
+ * Controlador de la vista de clases (clases-view.fxml).
+ * Permite inscribir a un alumno en una clase nueva, editar y eliminar clases.
+ * Según el tipo elegido (Animación, Pintura o Dibujo) muestra los campos propios
+ * de ese tipo y crea la subclase correspondiente (polimorfismo).
+ * También calcula una vista previa del costo y muestra los cupos ocupados de
+ * cada clase. Toda operación con datos pasa por TallerRepository.
  */
 public class ClasesController {
 

@@ -24,7 +24,13 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
 /*
- * Aquí va la explicación del código de abajo
+ * Controlador de la vista de alumnos (alumnos-view.fxml).
+ * Conecta el formulario y la tabla con TallerRepository para registrar, editar,
+ * eliminar y listar alumnos. Construye el objeto Alumno con los datos del
+ * formulario (la validación la hace el propio modelo) y muestra mensajes de
+ * éxito o error según las excepciones recibidas (IllegalArgumentException,
+ * ReglaNegocioException o PersistenciaException).
+ * El atributo enEdicion indica si se está registrando (null) o editando un alumno.
  */
 public class AlumnosController {
 

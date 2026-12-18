@@ -15,7 +15,7 @@ import cl.duoc.kizazo.model.SoportePintura;
 import cl.duoc.kizazo.model.TipoPintura;
 
 /*
- * Aquí va la explicación del código de abajo
+ * Interfaz para convertir tablas de la BD en clases para la interaccion interna
  */
 final class ClaseMapper {
 

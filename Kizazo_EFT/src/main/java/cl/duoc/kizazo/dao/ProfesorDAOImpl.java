@@ -11,7 +11,10 @@ import cl.duoc.kizazo.conexion.ConexionBD;
 import cl.duoc.kizazo.model.Profesor;
 
 /*
- * Aquí va la explicación del código de abajo
+ * Implementación de ProfesorDAO usando JDBC sobre Oracle.
+ * Construccion de metodos sobre interfaz para generar las acciones CRUD
+ * PersistenciaException con mensajes entendibles para el usuario.
+ * No valida datos de entrada: eso ocurre antes, en la capa controller/model.
  */
 public class ProfesorDAOImpl implements ProfesorDAO {
 

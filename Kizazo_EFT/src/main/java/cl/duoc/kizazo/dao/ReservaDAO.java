@@ -6,7 +6,10 @@ import java.util.List;
 import cl.duoc.kizazo.model.Reserva;
 
 /*
- * Aquí va la explicación del código de abajo
+ *  * Interfaz DATA ACCESS OBJECT  de la clase Reserva
+ * define acciones CRUD sobre la TABLA en BD de reserva
+ * Solo declara que hacer, pero no como.
+ *
  */
 public interface ReservaDAO {
 

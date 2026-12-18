@@ -9,7 +9,10 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
 /*
- * Aquí va la explicación del código de abajo
+ * Controlador del menú principal (menu-view.fxml).
+ * Al iniciar, prueba la conexión a la base de datos en un hilo aparte para no
+ * congelar la interfaz, y muestra si se pudo conectar o no.
+ * Permite navegar a las pantallas de registro de alumnos e inscripción en clases.
  */
 public class MenuController {
 

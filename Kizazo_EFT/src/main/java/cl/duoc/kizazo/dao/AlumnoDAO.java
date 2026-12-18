@@ -5,7 +5,10 @@ import java.util.List;
 import cl.duoc.kizazo.model.Alumno;
 
 /*
- * Aquí va la explicación del código de abajo
+ * Interfaz DATA ACCESS OBJECT  de la clase Alumno
+ * define acciones CRUD sobre la TABLA en BD de alumno
+ * Solo declara que hacer, pero no como.
+ *
  */
 public interface AlumnoDAO {
 

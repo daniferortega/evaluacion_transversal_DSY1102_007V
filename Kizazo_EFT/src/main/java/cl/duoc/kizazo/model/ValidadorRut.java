@@ -1,7 +1,12 @@
 package cl.duoc.kizazo.model;
 
 /*
- * Clase que normaliza en un formato y revisa validez del rut ingresado
+    Clase para poder validar el campo de RUT
+    Incluye métodos de validación de que no este vacío , los trim para limpiarlo
+    y generar la validación del dígito verificador.
+
+
+
  */
 public final class ValidadorRut {
 
