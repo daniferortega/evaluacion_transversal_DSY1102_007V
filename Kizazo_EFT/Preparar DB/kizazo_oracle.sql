@@ -1,5 +1,8 @@
 /*
  SCRIPT INICIAL PARA FUNCIONAMIENTO DE PROYECTO
+ Usar ORACLE SQL DEVELOPER + previa base de datos con conexion y ejecutar script para poblar
+ las tablas de primera instancia.
+
  */
 
 /*
