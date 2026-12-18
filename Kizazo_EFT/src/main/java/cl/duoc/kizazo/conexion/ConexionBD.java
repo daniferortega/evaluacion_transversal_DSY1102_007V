@@ -12,11 +12,10 @@ import java.sql.SQLException;
 public class ConexionBD {
 
     // Oracle Autonomous Database con wallet. La carpeta "wallet" está en la raíz del proyecto.
-    private static final String ALIAS_TNS = "<ALIAS_TNS>";     // p.ej. unidad3_high (ver wallet/tnsnames.ora)
-    private static final String USUARIO   = "<USUARIO_BD>";
-    private static final String CLAVE     = "<CLAVE_BD>";
-    private static final String URL = "jdbc:oracle:thin:@" + ALIAS_TNS
-            + "?TNS_ADMIN=" + Path.of("wallet").toAbsolutePath();
+    private static final String URL = "jdbc:oracle:thin:@<basededatos_high>?TNS_ADMIN=<RUTA>";
+    private static final String USUARIO = ";
+    private static final String CLAVE = "";
+
 
     private ConexionBD() {
     }
